@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>En alguna dimensión...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top, #0b192c 0%, #050a14 55%, #02040a 100%);
+            color: #f1f5f9;
+            line-height: 1.7;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Fondo de estrellas y partículas del portal */
+        .space-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .portal-particle {
+            position: absolute;
+            background: rgba(57, 255, 20, 0.35);
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) scale(0); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Contenedor principal */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Portada Hero con Portal animado */
+        header {
+            min-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .portal-wrapper {
+            position: relative;
+            width: 210px;
+            height: 210px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portal-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, #b4ff39 0%, #39ff14 35%, #00b5cc 68%, rgba(0, 181, 204, 0) 76%);
+            box-shadow: 0 0 45px rgba(57, 255, 20, 0.65), inset 0 0 30px rgba(180, 255, 57, 0.9);
+            animation: spinPortal 10s linear infinite, pulsePortal 3s ease-in-out infinite;
+        }
+
+        .portal-inner {
+            position: absolute;
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            border: 4px dashed rgba(255, 255, 255, 0.55);
+            animation: spinPortalReverse 14s linear infinite;
+        }
+
+        .portal-chars {
+            position: relative;
+            z-index: 2;
+            width: 135px;
+            height: 135px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+        }
+
+        @keyframes spinPortal {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spinPortalReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        @keyframes pulsePortal {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.06); filter: brightness(1.18); }
+        }
+
+        .subtitle {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #97ce4c;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.3rem, 6vw, 4rem);
+            line-height: 1.15;
+            margin-bottom: 18px;
+            background: linear-gradient(to right, #ffffff, #97ce4c, #00b5cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.12rem;
+            max-width: 620px;
+            color: #cbd5e1;
+            margin-bottom: 32px;
+        }
+
+        .scroll-btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border: 2px solid #97ce4c;
+            color: #97ce4c;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(151, 206, 76, 0.2);
+        }
+
+        .scroll-btn:hover {
+            background: #97ce4c;
+            color: #050a14;
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(151, 206, 76, 0.6);
+        }
+
+        /* Secciones efecto cristal */
+        section {
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(151, 206, 76, 0.22);
+            border-radius: 22px;
+            padding: clamp(25px, 5vw, 48px);
+            margin-bottom: 38px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
+            color: #97ce4c;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h4.yt-link {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            margin-top: 14px;
+            margin-bottom: 0;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        h4.yt-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #97ce4c;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(151, 206, 76, 0.65);
+            padding-bottom: 2px;
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+
+        h4.yt-link a:hover {
+            color: #ff4d4d;
+            border-bottom-color: #ff4d4d;
+        }
+
+        h4.yt-link .yt-icon {
+            width: 18px;
+            height: 18px;
+            color: #ff2e2e;
+            flex-shrink: 0;
+        }
+
+        .big-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: oblique;
+            font-size: clamp(1.25rem, 3vw, 1.65rem);
+            border-left: 4px solid #00b5cc;
+            padding-left: 20px;
+            margin: 25px 0;
+            color: #f8fafc;
+        }
+
+        /* Lista personalizada con avioncitos y perritos alternados */
+        .custom-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .custom-list li {
+            position: relative;
+            padding-left: 38px;
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+            color: #e2e8f0;
+        }
+
+        .custom-list li::before {
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 1.2rem;
+        }
+
+        .custom-list li:nth-child(odd)::before {
+            content: "✈️";
+        }
+
+        .custom-list li:nth-child(even)::before {
+            content: "🐶";
+        }
+
+        /* Tarjetas de Destinos / Planes */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 181, 204, 0.3);
+            border-radius: 16px;
+            padding: 22px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #97ce4c;
+            box-shadow: 0 10px 25px rgba(57, 255, 20, 0.15);
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(0, 181, 204, 0.2);
+            color: #38f8d5;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.18rem;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 0.94rem;
+            color: #cbd5e1;
+        }
+
+        /* Sección Final Interactiva */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(57, 255, 20, 0.08), rgba(0, 181, 204, 0.12));
+            border-color: rgba(0, 181, 204, 0.4);
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, #97ce4c, #00b5cc);
+            color: #050a14;
+            border: none;
+            padding: 15px 34px;
+            font-size: 1.05rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 22px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.35);
+        }
+
+        .btn-action:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(0, 181, 204, 0.65);
+        }
+
+        #hiddenMessage {
+            display: none;
+            margin-top: 26px;
+            padding: 22px;
+            border-radius: 14px;
+            background: rgba(5, 10, 20, 0.75);
+            border: 1px dashed #97ce4c;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .copy-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .btn-copy {
+            background: rgba(151, 206, 76, 0.14);
+            color: #e2e8f0;
+            border: 1px solid rgba(151, 206, 76, 0.6);
+            padding: 10px 18px;
+            font-size: 0.92rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-copy:hover {
+            background: rgba(151, 206, 76, 0.28);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .copy-status {
+            margin-top: 12px;
+            min-height: 22px;
+            font-size: 0.9rem;
+            color: #38f8d5;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .boarding-pass {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 10px 45px;
+            font-size: 0.85rem;
+            color: #64748b;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="space-bg" id="spaceBg"></div>
+
+    <div class="container">
+        <!-- Portada -->
+        <header>
+            <div class="portal-wrapper">
+                <div class="portal-ring"></div>
+                <div class="portal-inner"></div>
+                <!-- Caras estilo Rick & Morty en SVG -->
+                <div class="portal-chars">
+                    <svg viewBox="0 0 180 120" width="145" height="96" xmlns="http://www.w3.org/2000/svg">
+                        <!-- RICK (izquierda) -->
+                        <g transform="translate(8, 8)">
+                            <polygon points="40,0 48,18 68,8 62,28 80,28 66,44 76,60 58,62 62,80 44,70 30,86 24,66 6,72 16,52 2,40 22,36 14,16 34,24" fill="#a8e6f0" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+                            <ellipse cx="42" cy="56" rx="22" ry="28" fill="#f1d9c4" stroke="#1e293b" stroke-width="2.5"/>
+                            <path d="M24,42 Q42,46 60,42" stroke="#7dd3e3" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                            <circle cx="33" cy="53" r="7.5" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+                            <circle cx="51" cy="53" r="7.5" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+                            <circle cx="33" cy="53" r="1.5" fill="#1e293b"/>
+                            <circle cx="51" cy="53" r="1.5" fill="#1e293b"/>
+                            <path d="M40,58 Q44,64 41,66" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <path d="M32,73 Q42,70 52,74" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <path d="M46,73 Q48,80 45,83 Q43,80 44,73 Z" fill="#97ce4c"/>
+                        </g>
+
+                        <!-- MORTY (derecha) -->
+                        <g transform="translate(92, 22)">
+                            <circle cx="40" cy="42" r="29" fill="#8d5524" stroke="#1e293b" stroke-width="2.5"/>
+                            <circle cx="40" cy="48" r="24" fill="#f5d5b8" stroke="#1e293b" stroke-width="2.5"/>
+                            <circle cx="31" cy="46" r="8" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+                            <circle cx="49" cy="46" r="8" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+                            <circle cx="31" cy="46" r="1.5" fill="#1e293b"/>
+                            <circle cx="49" cy="46" r="1.5" fill="#1e293b"/>
+                            <path d="M39,53 Q42,57 39,59" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <path d="M35,65 Q37.5,69 40,65 Q42.5,69 45,65" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            <div class="subtitle">Malcolm Arana</div>
+            <h1>Tomate un minutito, por favor...</h1>
+            <p>Sé que las cosas se enfriaron, Pero no quería quedarme con las ganas de decirte, con calma y sin presionarte, lo mucho que valoro lo que me has hecho sentir</p>
+            <a href="#carta" class="scroll-btn">Acompañame ↓</a>
+        </header>
+
+        <!-- Sección 1: Carta -->
+        <section id="carta">
+            <h2>Hola, Noema...</h2>
+            <p>
+                Hice esta página porque a veces por mensaje las palabras se pierden, se malinterpretan o se quedan cortas. No vengo a insistir ni a incomodarte; solo quería ser honesto contigo. Y así poder tener el recuerdo en un archivo de lo que quiero decirte.
+            </p>
+            <div class="big-quote">
+                "Hay personas que llegan sin hacer ruido y, sin darte cuenta, se convierten en tu parte favorita del día."
+            </div>
+            <p>
+                Desde que dejamos de hablar he pensado mucho en ti, diario; te he soñado mucho y he sentido tu aroma en muchas ocasiones. Reconozco que me equivoqué por el hecho de no planear bien nuestra primera cita, y de corazón lamento la poca importancia a la que crees tomé con respecto a nosotros... (Que sé que así se vió)...
+            </p>
+        </section>
+
+        <!-- Sección 2: Lista de cosas que extraño / admiro -->
+        <section>
+            <h2>Lo que de verdad extraño de ti</h2>
+            <p>No es solo el costumbre de hablar, son los detalles que solo tú tienes:</p>
+            <ul class="custom-list">
+                <li><strong>El incluirme siempre en todo:</strong> No sabes lo especial que me hacía sentir que hicieras planes conmigo.</li>
+                <li><strong>Nuestras pláticas:</strong> pasar de temas serios a reírnos por cualquier tontería y quedarnos hasta la madrugada, que me digas al otro dia que ya no hay que desvelarnos</li>
+                <li><strong>La paz que me dabas:</strong> saber que podía ser yo mismo contigo sin filtros, con mi autismo y mis chistes rancios.</li>
+                <li><strong>Tu voz tan tierna:</strong> He escuchado tus audios en muchas ocasiones, de verdad.</li>
+                <li><strong>Ponerme en modo rata:</strong> Cuando me platicas cosas interesantes, o de tus viajes...</li>
+                <li><strong>Que me envies fotos de todo:</strong> Ver tu día a día con fotos random y fotos de ti como el del concierto de Karol G.</li>
+                <li><strong>El hecho de hacerme sentirme tan especial:</strong> Que me apoyaras en lo que te decia, me leyeras con tanta atencion.</li>
+            </ul>
+        </section>
+
+        <!-- Sección 3: Cosas que me han pasado -->
+        <section>
+            <h2>Han pasado muchas cosas desde que no platicamos... (quisiera contarte)</h2>
+            <p>Sé que han sido unos días; pero extraño en serio contarte lo que me pasaba día a día y chismear como amixes y pareja</p>
+            <ul class="custom-list">
+                <li><strong>Ya compré mi tele:</strong> Por fin me animé... Ya la tengo y ya la instalaron en el cuarto de mi abuelito (el cual te comenté, que es más grande).</li>
+                <li><strong>Después de dos años, me dieron una semana de vacaciones:</strong> Resulta, que como nos vamos a ir a Toluca me dieron a elegir una semana de diciembre para tener vacaciones.</li>
+                <li><strong>Por lo mismo, fui a la universidad para ver lo de mi título:</strong> Resulta ser que desde que salí de la carrera metí mi tramite; pero por algunas cosas no hice por solo recogerlo...</li>
+                <li><strong>Ya me dieron mi certificado de totalidad y mi diploma de la especialidad:</strong> Ya solo falta mi titulación; pero gracias al trabajo solo en febrero llevo mis recibos y con un informe saldría para abril a más tardar.</li>
+                <li><strong>Parece ser que no va a ser la camioneta sorento:</strong> Resulta que vimos otra, una Hyundai Santa Fe y se ve muy bien .</li>
+                <li><strong>Mi mamá y mi abuelita están enojadas conmigo por el menú navideño:</strong> ¿Recuerdas lo que te conté del menú navideño en Toks? Pues fue una discusión para saber qué hacer porque a mi no se me antojaba nada; pero ya se resolvió (creo)</li>
+                <li><strong>Vendí mi primer sistema:</strong> Hay unas canchas de padel acá por el AIFA y resulta que la persona quería un Software para sus torneos y sus cafeterías.</li>
+                <li><strong>He escuchado muchísimo a Feid:</strong> Gracias por enseñarmelo, me volví muy fan de sus canciones... Quisiera ir a ese concierto contigo.</li>
+            </ul>
+        </section>
+
+        <!-- Sección 4: Tarjetas de Destinos / Planes -->
+        <section>
+            <h2>Sin presiones, solo honestidad</h2>
+            <p>Si algún día te nace volver a platicar, esto es lo que me gustaría hacer mejor:</p>
+            <div class="grid">
+                <div class="card">
+                    <span class="badge">Paso 01</span>
+                    <h3>Un café sin prisas</h3>
+                    <p>El primer viaje: sentarnos a platicar tranquilos, escucharte sin excusas y empezar desde cero.</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Paso 02</span>
+                    <h3>Escapada de fin de semana</h3>
+                    <p>Un pueblito mágico, carretera, buena música y cero preocupaciones por unos días.</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Paso 03</span>
+                    <h3>Escuchar más</h3>
+                    <p>Darle importancia a lo que sientes y necesitas, sin poner excusas ni cerrarme.</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Paso 04</span>
+                    <h3>Cuidar los detalles</h3>
+                    <p>No dar por hecho que siempre vas a estar, y demostrarte con hechos que me importas.</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Paso 05</span>
+                    <h3>No volver a mencionar al Temach</h3>
+                    <p>Fue el inicio de mis tonterías para separarnos. :(</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Paso 06</span>
+                    <h3>Tener muchas citas más</h3>
+                    <p>Ir a los lugares que ambos queramos y tomemos foto de todo! Con karaoke en el carro y chistes rancios.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 5: Música -->
+        <section>
+            <h2>La música me ha hecho pensar mucho en ti</h2>
+            <p>Quisiera compartir algunas canciones que he escuchado y me recuerdan o dicen algo para ti:</p>
+            <div class="grid">
+                <div class="card">
+                    <span class="badge">Canción 01</span>
+                    <h3>Don't Go Away - Oasis</h3>
+                    <p>'Cause I need more time<br>Yes, I need more time<br>Just to make things right.</p>
+                    <h4 class="yt-link">
+                        <a href="https://www.youtube.com/watch?v=Ab1nJg4RKw0" target="_blank" rel="noopener noreferrer">
+                            <svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+                            </svg>
+                            Escuchar canción ↗
+                        </a>
+                    </h4>
+                </div>
+
+                <div class="card">
+                    <span class="badge">Canción 02</span>
+                    <h3>Dear God - Avenged Sevenfold</h3>
+                    <p>Dear God, the only thing I ask of you is<br>to hold her when I'm not around,<br>When I'm much too far away.</p>
+                    <h4 class="yt-link">
+                        <a href="https://www.youtube.com/watch?v=mzX0rhF8buo" target="_blank" rel="noopener noreferrer">
+                            <svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+                            </svg>
+                            Escuchar canción ↗
+                        </a>
+                    </h4>
+                </div>
+
+                <div class="card">
+                    <span class="badge">Canción 03</span>
+                    <h3>Volvamos a intentarlo - Abraham Vazquez</h3>
+                    <p>Quiero revivir de nuevo esa ilusión...<br>En serio quiero reintentarlo.</p>
+                    <h4 class="yt-link">
+                        <a href="https://www.youtube.com/watch?v=oPmXqkK0G7w" target="_blank" rel="noopener noreferrer">
+                            <svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+                            </svg>
+                            Escuchar canción ↗
+                        </a>
+                    </h4>
+                </div>
+
+                <div class="card">
+                    <span class="badge">Canción 04</span>
+                    <h3>Quién de los dos será - Diego Verdaguer</h3>
+                    <p>No, no, no sé quién de los dos será<br>Quien se pueda rendir por fin<br>Y que corra la historia sin rencor.</p>
+                    <h4 class="yt-link">
+                        <a href="https://www.youtube.com/watch?v=36dBdfw-TR4" target="_blank" rel="noopener noreferrer">
+                            <svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+                            </svg>
+                            Escuchar canción ↗
+                        </a>
+                    </h4>
+                </div>
+
+                <div class="card">
+                    <span class="badge">Canción 05</span>
+                    <h3>For What It's Worth - Liam Gallagher</h3>
+                    <p>I'll build a bridge between us and I'll swallow my pride.</p>
+                    <h4 class="yt-link">
+                        <a href="https://youtu.be/SDrPghDvYA4" target="_blank" rel="noopener noreferrer">
+                            <svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+                            </svg>
+                            Escuchar canción ↗
+                        </a>
+                    </h4>
+                </div>
+                
+                 <div class="card">
+                    <span class="badge">Canción 06</span>
+                    <h3>What Happened To Us? - Hoobastank </h3>
+                    <p>What happened to us?
+We used to be so perfect
+Now we're lost and lonely.</p>
+                    <h4 class="yt-link">
+                        <a href="https://www.youtube.com/watch?v=MA_anm-Cb_s" target="_blank" rel="noopener noreferrer">
+                            <svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+                            </svg>
+                            Escuchar canción ↗
+                        </a>
+                    </h4>
+                </div>
+
+                <div class="card">
+                    <span class="badge">Canción 07</span>
+                    <h3>Dakota - Stereophonics</h3>
+                    <p>Quiero que esa canción sea el soundtrack de nuestro primer viaje juntos, el cual grabaremos con nuestros rayban meta y haremos un video bonito. ❤️</p>
+                    <h4 class="yt-link">
+                        <a href="https://www.youtube.com/watch?v=SzBJQnD7TRM" target="_blank" rel="noopener noreferrer">
+                            <svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+                            </svg>
+                            Escuchar canción ↗
+                        </a>
+                    </h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 6: Cierre interactivo -->
+        <section class="cta-section">
+            <h2 style="justify-content: center; text-align: center;">La decisión siempre es tuya</h2>
+            <p>
+                Si leíste hasta aquí, de corazón gracias. No tienes que responderme hoy ni decirme lo que quiero escuchar. Solo quiero que sepas que aquí tienes a alguien que te quiere bien.
+            </p>
+            <button class="btn-action" onclick="abrirPortal()">Presiona aquí si aún me guardas un poquito de cariño</button>
+
+            <div id="hiddenMessage">
+                <p style="font-size: 1.2rem; color: #97ce4c; margin-bottom: 8px;"><strong>Me alegra saber que llegaste hasta aquí.</strong></p>
+                <p>Cuando quieras saludar, criticar a nuestros amigos o planear nuestro próximo destino, ya sabes dónde encontrarme. ✈️</p>
+
+                <!-- Botón 2: Copiar número o mensaje corto -->
+               <div class="copy-actions">
+    <a
+        class="btn-copy"
+        href="https://wa.me/525622211123?text=Hola%20Malcolm%2C%20ya%20le%C3%AD%20tu%20p%C3%A1gina...%20%C2%BFnos%20tomamos%20un%20caf%C3%A9%3F"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        💚 Abrir WhatsApp
+    </a>
+ 
+</div>
+             
+            </div>
+        </section>
+
+        <footer>
+            Hecho con cariño y sinceridad • Malcolm, el de los gustos de viejito • 2026
+        </footer>
+    </div>
+
+    <script>
+        const spaceBg = document.getElementById('spaceBg');
+
+        // Crear estrellas parpadeantes
+        for (let i = 0; i < 65; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 2.5 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            star.style.animationDelay = (Math.random() * 3) + 's';
+            spaceBg.appendChild(star);
+        }
+
+        // Crear partículas verdes del portal flotando
+        for (let i = 0; i < 18; i++) {
+            const p = document.createElement('div');
+            p.classList.add('portal-particle');
+            const size = Math.random() * 8 + 4;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 10 + 9) + 's';
+            p.style.animationDelay = (Math.random() * 8) + 's';
+            spaceBg.appendChild(p);
+        }
+
+        // Mostrar mensaje oculto
+        function abrirPortal() {
+            const msg = document.getElementById('hiddenMessage');
+            msg.style.display = 'block';
+            msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Copiar número o mensaje corto (con fallback para visores restringidos)
+        function copiarTexto(texto, mensajeExito) {
+            const status = document.getElementById('copyStatus');
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(texto).then(() => {
+                    status.textContent = '✓ ' + mensajeExito;
+                }).catch(() => {
+                    copiarFallback(texto, status, mensajeExito);
+                });
+            } else {
+                copiarFallback(texto, status, mensajeExito);
+            }
+        }
+
+        function copiarFallback(texto, status, mensajeExito) {
+            const area = document.createElement('textarea');
+            area.value = texto;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.left = '-9999px';
+            document.body.appendChild(area);
+            area.select();
+            try {
+                document.execCommand('copy');
+                status.textContent = '✓ ' + mensajeExito;
+            } catch (err) {
+                status.textContent = 'Copia manual: ' + texto;
+            }
+            document.body.removeChild(area);
+        }
+    </script>
+</body>
+</html>
